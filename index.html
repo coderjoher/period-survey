@@ -562,7 +562,7 @@ function render(dir){
   const moreOpen=q.more&&sel.some(v=>q.more.includes(v));
   body=`<div class="opts" role="${type==='one'?'radiogroup':'group'}" aria-labelledby="qh">${q.o.map((o,i)=>ob(o,i)).join('')}${q.more?`<button type="button" class="opt more-btn${moreOpen?' open':''}" id="moreBtn" aria-expanded="${moreOpen}" aria-controls="moreOpts">${q.o.length<9?`<kbd>${q.o.length+1}</kbd>`:''}<span class="lb">${esc(q.moreLabel||'غير ذلك')}</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`:''}</div>${q.more?`<div class="opts more-opts" id="moreOpts" role="radiogroup" aria-label="بقية المحافظات"${moreOpen?'':' hidden'}>${q.more.map(o=>ob(o,null)).join('')}</div>`:''}
   ${q.x?`<input type="text" enterkeyhint="next" autocomplete="off" class="other${sel.includes(q.x)?' on':''}" id="oth" placeholder="${esc(q.xp||'وضحي هنا…')}" value="${esc(O[q.id]||'')}" aria-label="توضيح">`:''}
-  <div class="kb">${type==='one'?'اختاري بالضغط أو بالأرقام، وراح ننتقل تلقائياً':'اختاري اللي يناسبج وبعدين دوسي <kbd>Enter</kbd> حتى تكملين'}</div>`;
+  <div class="kb">${type==='one'?'اختاري جوابج وبعدين دوسي <kbd>Enter</kbd> أو «التالي»':'اختاري اللي يناسبج وبعدين دوسي <kbd>Enter</kbd> حتى تكملين'}</div>`;
  }
  const hint=type==='text'?'اختياري · اكتبي براحتج، ماكو جواب غلط':q.max?'اختاري لحد '+q.max+' خيارات':type==='many'?'تگدرين تختارين أكثر من جواب':'اختاري جواب واحد';
  $('qslot').innerHTML=`<div class="qbox${dir<0?' back':''}">
@@ -608,7 +608,7 @@ function pick(q,type,b){
  const oth=$('oth');
  if(oth){const on=sel.includes(q.x);oth.classList.toggle('on',on);if(on&&v===q.x){oth.focus();save();updateNav();return}}
  updateNav();save();
- if(type==='one'&&!fromReview)timer=setTimeout(next,700);
+
 }
 function next(){clearTimeout(timer);
  if(fromReview){fromReview=false;openReview();return}
