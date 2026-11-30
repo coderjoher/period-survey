@@ -621,7 +621,7 @@ $('revList').addEventListener('click',e=>{const b=e.target.closest('.edit');if(!
 $('backToQ').addEventListener('click',()=>{idx=VQ().length?Q.indexOf(VQ().at(-1)):N-1;fromReview=false;view('v-q');render(-1)});
 /* ---------- sending to Google Sheets ---------- */
 // الصق هنا رابط Web App من Google Apps Script (ينتهي بـ /exec)
-const SHEET_URL='https://script.google.com/macros/s/AKfycbyLZ3qZpoGsBnnNoogJctTRs_WkCfEOnwF1kzxtEMgfeOmGAJXcE1CF-Z69qXcNyd0PQw/exec';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbzvW9unx40BWFvEanN-6OPqJHB_qkeAMlVKFPsAj0B1ORJYxzzegRbJmsB2qMSzyY2n/exec';
 const OUTBOX=KEY+'-outbox';
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function device(){const u=navigator.userAgent;return /iPhone|iPad/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mobile/.test(u)?'Mobile':'Computer'}
