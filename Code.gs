@@ -10,7 +10,7 @@ const FIXED = ['وقت الإرسال', 'رقم الرد', 'المدة (دقيق
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(20000);
+  if (!lock.tryLock(25000)) return json({ ok: false, error: 'busy' });   // الصفحة تعيد المحاولة تلقائياً
   try {
     const data = JSON.parse(e.postData.contents);
     if (data.hp) return json({ ok: true });                 // حماية بسيطة من البوتات

@@ -629,10 +629,21 @@ function readBox(){try{return JSON.parse(localStorage.getItem(OUTBOX)||'[]')}cat
 function writeBox(b){try{localStorage.setItem(OUTBOX,JSON.stringify(b))}catch(e){}}
 async function post(p){
  if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))throw new Error('no url');
- await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+ const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),redirect:'follow'});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// يحاول 4 مرات مع انتظار متزايد، حتى لو وصلت ردود كثيرة بنفس اللحظة
+async function sendSafe(p){
+ await wait(Math.random()*1200);
+ for(let k=0;k<4;k++){
+  try{await post(p);return true}catch(e){if(String(e.message)==='no url')return false;await wait(1500*(2**k)+Math.random()*1000)}
+ }
+ return false;
 }
 async function flush(){const box=readBox();if(!box.length)return;const keep=[];
- for(const p of box){try{await post(p)}catch(e){keep.push(p)}}writeBox(keep)}
+ for(const p of box){if(!(await sendSafe(p)))keep.push(p)}writeBox(keep)}
 function payload(){
  let st=0;try{st=+localStorage.getItem(KEY+'-t0')||0}catch(e){}
  return {id:uid(),submittedAt:new Date().toISOString(),durationMin:st?Math.round((Date.now()-st)/6000)/10:'',device:device(),hp:($('hp')||{}).value||'',
@@ -642,7 +653,7 @@ function payload(){
 $('submit').addEventListener('click',async()=>{
  const btn=$('submit');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='جاري الإرسال…';
  const p=payload();
- try{await post(p)}catch(e){const b=readBox();b.push(p);writeBox(b)}
+ if(!(await sendSafe(p))){const b=readBox();b.push(p);writeBox(b)}
  try{localStorage.setItem(KEY+'-done','1');localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-t0')}catch(e){}
  btn.disabled=false;btn.innerHTML=old;
  A={};O={};idx=0;view('v-thanks');$('thanksH').focus()});
