@@ -273,6 +273,17 @@ button,.opt,a{touch-action:manipulation}
  .brk-act .btn{width:100%;min-height:56px;font-size:18px}
 }
 
+
+/* governorates: expandable list */
+.opt.more-btn{border-style:dashed;color:var(--rose);font-weight:600}
+.opt.more-btn .chev{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blush);transition:transform .25s}
+.opt.more-btn.open{background:var(--blush);border-style:solid;border-color:var(--rose)}
+.opt.more-btn.open .chev{transform:rotate(180deg)}
+.more-opts{margin-top:10px;padding:12px;border-radius:22px;background:color-mix(in srgb,var(--blush) 55%,transparent);grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;animation:inF .3s ease both}
+.more-opts[hidden]{display:none}
+.more-opts .opt{min-height:48px;font-size:15px;padding:8px 12px}
+@media(max-width:640px){.more-opts{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:10px;gap:8px}.more-opts .opt{min-height:48px}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -393,8 +404,8 @@ button,.opt,a{touch-action:manipulation}
 const ALT=["ملابس داخلية خاصة للدورة (ماصة للدم)","فوط قماشية قابلة للغسل","تامبون (سدادات قطنية) أو كوب الدورة الشهرية (Menstrual Cup)"];
 const SECS=[
  {t:"معلومات عامة وطبيعة الدورة",q:[
-  {q:"شكد عمرج؟",o:["أقل من 18 سنة","18 – 24 سنة","25 – 34 سنة","35 – 44 سنة","45 سنة فما فوق"]},
-  {q:"بيا محافظة ساكنة؟",o:["بغداد","البصرة","النجف","كربلاء","غير محافظة"],x:"غير محافظة",xp:"شنو المحافظة؟"},
+  {q:"شكد عمرج؟",o:["أقل من 18 سنة","18 – 24 سنة","25 – 30 سنة","31 – 40 سنة","أكثر من 40 سنة"]},
+  {q:"بيا محافظة ساكنة؟",o:["بغداد","البصرة","النجف","كربلاء"],more:["بابل","نينوى","أربيل","السليمانية","دهوك","حلبجة","كركوك","ديالى","الأنبار","صلاح الدين","واسط","الديوانية","ميسان","ذي قار","المثنى"],moreLabel:"غير محافظة"},
   {q:"شنو طبيعة دوامج أو شغلج اليومي؟",o:["طالبة","موظفة","ربة بيت","شغل خاص (عمل حر / بيج / مشروع)","كاعدة بالبيت حالياً (ما أشتغل)"]},
   {q:"شنو حالتج الاجتماعية؟",o:["مو متزوجة (عزباء)","متزوجة","غير شي","أفضل ما أجاوب"],x:"غير شي",xp:"وضحي إذا تحبين"},
   {q:"شلون توصفين انتظام دورتج الشهرية؟",o:["منتظمة غالباً","تجدم أو تتأخر كم يوم","مخربطة (مو منتظمة)","ما أدري / ما متابعتها"]},
@@ -547,7 +558,9 @@ function render(dir){
   body=`<textarea id="ta" placeholder="${esc(q.ph||'اكتبي هنا…')}" maxlength="1000" aria-labelledby="qh">${esc(v)}</textarea><div class="chars" id="chars">${v.length} / 1000</div>`;
  }else{
   const sel=[].concat(A[q.id]||[]);
-  body=`<div class="opts" role="${type==='one'?'radiogroup':'group'}" aria-labelledby="qh">${q.o.map((o,i)=>`<button type="button" class="opt" role="${type==='one'?'radio':'checkbox'}" aria-checked="${sel.includes(o)}" data-v="${esc(o)}">${i<9?`<kbd>${i+1}</kbd>`:''}<span class="lb">${esc(o)}</span><span class="ck"><svg width="13" height="13"><use href="#tick"/></svg></span></button>`).join('')}</div>
+  const ob=(o,i)=>`<button type="button" class="opt" role="${type==='one'?'radio':'checkbox'}" aria-checked="${sel.includes(o)}" data-v="${esc(o)}">${i!==null&&i<9?`<kbd>${i+1}</kbd>`:''}<span class="lb">${esc(o)}</span><span class="ck"><svg width="13" height="13"><use href="#tick"/></svg></span></button>`;
+  const moreOpen=q.more&&sel.some(v=>q.more.includes(v));
+  body=`<div class="opts" role="${type==='one'?'radiogroup':'group'}" aria-labelledby="qh">${q.o.map((o,i)=>ob(o,i)).join('')}${q.more?`<button type="button" class="opt more-btn${moreOpen?' open':''}" id="moreBtn" aria-expanded="${moreOpen}" aria-controls="moreOpts">${q.o.length<9?`<kbd>${q.o.length+1}</kbd>`:''}<span class="lb">${esc(q.moreLabel||'غير ذلك')}</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`:''}</div>${q.more?`<div class="opts more-opts" id="moreOpts" role="radiogroup" aria-label="بقية المحافظات"${moreOpen?'':' hidden'}>${q.more.map(o=>ob(o,null)).join('')}</div>`:''}
   ${q.x?`<input type="text" enterkeyhint="next" autocomplete="off" class="other${sel.includes(q.x)?' on':''}" id="oth" placeholder="${esc(q.xp||'وضحي هنا…')}" value="${esc(O[q.id]||'')}" aria-label="توضيح">`:''}
   <div class="kb">${type==='one'?'اختاري بالضغط أو بالأرقام، وراح ننتقل تلقائياً':'اختاري اللي يناسبج وبعدين دوسي <kbd>Enter</kbd> حتى تكملين'}</div>`;
  }
@@ -572,7 +585,8 @@ function updateNav(){
 function bind(q,type){
  const box=$('qslot');
  if(type==='text'){const ta=$('ta');let cheered=false;ta.addEventListener('input',()=>{if(!cheered&&ta.value.trim().length>3){cheered=true;cheer()}A[q.id]=ta.value;$('chars').textContent=ta.value.length+' / 1000';updateNav();save()});return}
- box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(q,type,b)));
+ box.querySelectorAll('.opt[data-v]').forEach(b=>b.addEventListener('click',()=>pick(q,type,b)));
+ const mb=$('moreBtn');if(mb)mb.addEventListener('click',()=>{const m=$('moreOpts'),open=m.hidden;m.hidden=!open;mb.classList.toggle('open',open);mb.setAttribute('aria-expanded',open);if(open){buzz();setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}});
  const oth=$('oth');if(oth)oth.addEventListener('input',()=>{O[q.id]=oth.value;save()});
 }
 function pick(q,type,b){
@@ -588,7 +602,7 @@ function pick(q,type,b){
    sel.push(v)}
   A[q.id]=sel}
  const sel=[].concat(A[q.id]);
- $('qslot').querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked',sel.includes(o.dataset.v)));
+ $('qslot').querySelectorAll('.opt[data-v]').forEach(o=>o.setAttribute('aria-checked',sel.includes(o.dataset.v)));
  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
  if(b.getAttribute('aria-checked')==='true'){burst(b);cheer();buzz()}
  const oth=$('oth');
