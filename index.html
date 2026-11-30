@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="استبيان سريع (3–4 دقايق) عن تجربتج واحتياجاتج بوقت الدورة الشهرية. جواباتج سرية تماماً.">
+<meta property="og:title" content="تجربتج واحتياجاتج بوقت الدورة الشهرية">
+<meta property="og:description" content="استبيان سريع وسري، 3–4 دقايق بس 💗">
+<meta name="theme-color" content="#fdf3f5">
+<title>استبيان تجربة الدورة الشهرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tender, warm, private; a kind friend asking one gentle question at a time.
+IDEA: a pressed-flower journal; one page, one question, a flower that fills as she goes.
+PICTURE: welcome scene of a blush moon and blossoms; then each question large and alone, with big answer cards.
+COLOUR and TYPE: blush ground, bubblegum rose lead, plum ink, lavender and peach accents; Baloo Bhaijaan 2 titles, IBM Plex Sans Arabic body.
+LAYOUT: welcome, one-question flow with top progress and bottom action bar, review page, thank-you.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf3f5,#1e1419);--bg2:light-dark(#f9e2e8,#2a1b23);--card:light-dark(#ffffff,#2b1c24);
+--ink:light-dark(#4a2433,#f6e5eb);--soft:light-dark(#86606e,#c7a6b4);--rose:light-dark(#c95d7c,#ea93aa);
+--rose2:light-dark(#f8dbe2,#4c2b39);--blush:light-dark(#fce9ed,#36222c);--line:light-dark(#f0d5dc,#46303a);
+--lav:light-dark(#e9dcf7,#3a2c4a);--peach:light-dark(#ffe3d3,#4a3028);--shc:light-dark(rgba(196,96,126,.18),rgba(0,0,0,.5));--ok:light-dark(#6f9a6b,#8fb88b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(720px 520px at 100% 0%,var(--bg2),transparent 65%),radial-gradient(620px 480px at 0% 100%,var(--bg2),transparent 65%)}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;font-weight:800;line-height:1.35;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(5vw,18px)}
+.view{display:none}.view.on{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--rose) 55%,transparent);outline-offset:3px;border-radius:14px}
+
+/* buttons */
+.btn{border:0;border-radius:99px;min-height:52px;padding:12px 30px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:17px;transition:transform .15s,box-shadow .2s,background .2s,opacity .2s}
+.btn.main{color:#fff;background:linear-gradient(135deg,#c95d7c,#e494aa);box-shadow:0 14px 26px -12px rgba(201,93,124,.75)}
+.btn.main:hover{transform:translateY(-2px)}
+.btn.main:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--rose)}
+.btn.text{background:none;color:var(--soft);padding-inline:14px;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:5px}
+.btn.icon{width:52px;padding:0;background:var(--card);border:1.5px solid var(--line)}
+
+/* welcome */
+.welcome{min-height:100vh;min-height:100dvh;display:grid;align-items:center;padding-block:40px}
+.wcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--rose);background:var(--blush);border-radius:99px;padding:5px 14px;margin-bottom:14px}
+.wcard h1{font-size:clamp(27px,4.4vw,40px)}
+.wcard p{color:var(--soft);margin:14px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px;padding:0;list-style:none}
+.facts li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 13px;font-size:15px;color:var(--soft)}
+.facts svg{color:var(--rose);flex:none}
+.wact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.art{display:none}
+.art svg{width:100%;height:100%;display:block;overflow:visible}
+.sway{transform-origin:150px 285px;animation:sway 7s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-2.5deg)}}
+
+/* question flow */
+.head{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top)}
+.head .wrap{display:flex;align-items:center;gap:14px;padding-block:14px 10px}
+.secname{flex:1;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secname b{color:var(--ink);font-weight:600}
+.saved{font-size:13px;color:var(--ok);display:flex;align-items:center;gap:5px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.saved.on{opacity:1}
+.segs{display:flex;gap:5px;padding-bottom:12px}
+.seg{height:6px;border-radius:99px;background:var(--rose2);overflow:hidden}
+.seg i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),#eaa2b6);transition:width .45s ease}
+.stage{min-height:calc(100vh - 170px);display:grid;align-items:center;padding-block:24px 130px}
+.qbox{animation:inF .38s cubic-bezier(.2,.7,.2,1) both}
+.qbox.back{animation-name:inB}
+@keyframes inF{from{opacity:0;transform:translateX(-28px)}}
+@keyframes inB{from{opacity:0;transform:translateX(28px)}}
+.qmeta{display:none;align-items:center;gap:10px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.qmeta .n{display:inline-grid;place-items:center;min-width:32px;height:32px;padding-inline:8px;border-radius:99px;background:var(--blush);color:var(--rose);font-weight:700}
+.qbox h2{font-size:clamp(21px,3.4vw,28px);outline:none}
+.sub{color:var(--soft);font-size:15px;margin-top:4px}
+.opt.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hint{color:var(--soft);font-size:15px;margin:6px 0 22px;display:flex;align-items:center;gap:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 16px;text-align:start;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:17px;line-height:1.45;transition:border-color .2s,background .2s,transform .12s,box-shadow .2s}
+@media(hover:hover){.opt:hover{border-color:var(--rose);box-shadow:0 8px 20px -14px var(--shc)}}
+.opt:active{transform:scale(.985)}
+.opt kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);font:600 13px "IBM Plex Sans Arabic",sans-serif;color:var(--soft);background:var(--bg)}
+.opt .lb{flex:1}
+.opt .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:.2s}
+.opt[role=checkbox] .ck{border-radius:8px}
+.opt .ck svg{opacity:0;transform:scale(.4);transition:.2s}
+.opt[aria-checked=true]{border-color:var(--rose);background:var(--rose2)}
+.opt[aria-checked=true] kbd{background:var(--rose);border-color:var(--rose);color:#fff}
+.opt[aria-checked=true] .ck{background:var(--rose);border-color:var(--rose)}
+.opt[aria-checked=true] .ck svg{opacity:1;transform:none}
+.opt.pop{animation:pop .3s ease}
+@keyframes pop{40%{transform:scale(1.02)}}
+.other{margin-top:12px;display:none}.other.on{display:block;animation:inF .3s ease both}
+textarea,input[type=text]{width:100%;font:17px/1.65 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;resize:vertical;transition:border-color .2s}
+textarea{min-height:150px}
+textarea:focus,input[type=text]:focus{border-color:var(--rose);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 18%,transparent)}
+::placeholder{color:var(--soft);opacity:.8}
+.chars{font-size:13px;color:var(--soft);text-align:end;margin-top:6px}
+.kb{font-size:13px;color:var(--soft);margin-top:18px}
+.kb kbd{font:600 12px "IBM Plex Sans Arabic",sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--card)}
+.foot{position:fixed;inset:auto 0 0 0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.foot .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.foot .left{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.left-time{font-size:13px;color:var(--soft);white-space:nowrap}
+
+/* review */
+.rev{padding-block:30px 60px}
+.rev h1{font-size:clamp(24px,4vw,34px)}
+.rev>p{color:var(--soft);margin:8px 0 22px}
+.rsec{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px 22px;margin-bottom:14px;box-shadow:0 18px 36px -28px var(--shc)}
+.rsec h3{font-size:16px;color:var(--rose);padding:12px 0 4px}
+.rrow{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line)}
+.rrow:first-of-type{border-top:0}
+.rrow .t{flex:1}
+.rrow .qq{font-size:14px;color:var(--soft);line-height:1.6}
+.rrow .aa{font-weight:500;margin-top:2px;overflow-wrap:anywhere}
+.rrow .aa.empty{color:var(--soft);font-weight:400;opacity:.8}
+.qn{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--blush);color:var(--rose);font-size:12px;font-weight:700;margin-inline-end:6px;vertical-align:1px}
+.edit{flex:none;background:none;border:1.5px solid var(--line);border-radius:99px;min-height:40px;padding:4px 14px;cursor:pointer;font-size:14px;color:var(--rose)}
+.edit:hover{border-color:var(--rose)}
+.ract{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:24px}
+.summary{display:flex;align-items:center;gap:10px;background:var(--blush);border-radius:18px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+
+/* thanks */
+.thanks{min-height:100vh;display:grid;place-items:center;text-align:center;padding-block:40px}
+.thanks h2{font-size:clamp(26px,4.6vw,38px);margin:18px 0 10px}
+.thanks p{color:var(--soft);max-width:46ch;margin:0 auto 26px}
+.thanks svg.big{width:170px;height:170px;overflow:visible}
+
+@media(max-width:640px){
+ .wcard{grid-template-columns:1fr;text-align:center}.art{max-width:220px;order:-1}.facts,.wact{justify-content:center}
+ .wact .btn.main{width:100%}
+ .stage{align-items:start;padding-top:18px}
+ .opt{min-height:54px;font-size:16px}
+ .kb,.opt kbd,.secname .pre{display:none}
+ .foot .btn.main{flex:1}.left-time{display:none}.foot .left{flex:1}
+ .rsec{padding:6px 16px}.ract .btn{flex:1}
+}
+
+/* ---------- cute layer ---------- */
+.floaty{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.floaty span{position:absolute;bottom:-40px;animation:drift linear infinite;opacity:.55}
+.floaty svg{display:block}
+@keyframes drift{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(40deg)}}
+.mascot{display:block;overflow:visible}
+.mascot .blink{animation:blink 4.5s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.squish{animation:squish .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes squish{0%{transform:scale(.85,1.12)}60%{transform:scale(1.08,.94)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero-m{position:relative;width:100%;max-width:360px;justify-self:center;aspect-ratio:1}
+.hero-m .moonbg{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff0f4,#f8c9d6 70%);box-shadow:inset 0 -14px 30px rgba(224,126,153,.25)}
+.hero-m .m{position:absolute;inset:16% 14% 10%}
+.hero-m .bubble{position:absolute;top:2%;inset-inline-start:-4%;transform:rotate(-4deg)}
+.bubble{background:var(--card);border:2px solid var(--rose2);border-radius:20px;padding:6px 14px;font:700 15px "Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;color:var(--rose);box-shadow:0 8px 18px -10px var(--shc);white-space:nowrap;position:relative}
+.bubble::after{content:"";position:absolute;bottom:-8px;inset-inline-end:22px;width:14px;height:14px;background:var(--card);border-right:2px solid var(--rose2);border-bottom:2px solid var(--rose2);transform:rotate(45deg)}
+.buddy{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.buddy .mascot{width:62px;height:62px;flex:none}
+.buddy .bubble{white-space:normal}
+.buddy .bubble::after{bottom:auto;top:50%;inset-inline-end:auto;inset-inline-start:-8px;margin-top:-7px;transform:rotate(135deg)}
+.buddy .bubble.say{animation:say .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes say{from{transform:scale(.6);opacity:0}}
+.hb{position:absolute;pointer-events:none;width:18px;height:18px;animation:hb .8s ease-out forwards;z-index:3}
+@keyframes hb{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),-46px) scale(1.1) rotate(var(--r))}}
+.stitch{position:relative}
+.stitch::before{content:"";position:absolute;inset:7px;border:1.6px dashed color-mix(in srgb,var(--rose) 35%,transparent);border-radius:inherit;pointer-events:none}
+.seg.cur i{position:relative;overflow:visible}
+.seg.cur i::after{content:"";position:absolute;inset-inline-end:-7px;top:50%;width:14px;height:14px;margin-top:-7px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e06d8f' d='M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z'/%3E%3C/svg%3E")}
+.seg{overflow:visible!important}
+.opt[aria-checked=true]{background:linear-gradient(135deg,var(--rose2),color-mix(in srgb,var(--lav) 60%,var(--rose2)))}
+.opt{border-radius:22px}
+.tag{background:linear-gradient(135deg,var(--blush),var(--lav))}
+.facts li:nth-child(2){background:var(--lav);border-color:transparent}
+.facts li:nth-child(3){background:var(--peach);border-color:transparent}
+.facts li:nth-child(1){background:var(--blush);border-color:transparent}
+.facts li:nth-child(4){background:color-mix(in srgb,var(--sage,#cfe3cb) 35%,var(--card));border-color:transparent}
+.qmeta .n{background:linear-gradient(135deg,#f3a3b9,#c9a3e6);color:#fff}
+.rsec h3{display:flex;align-items:center;gap:8px}
+.rsec h3::before{content:"";width:16px;height:16px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e06d8f' d='M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z'/%3E%3C/svg%3E")}
+.btn.main{background:linear-gradient(135deg,#e06d8f,#f2a1b8 60%,#d6a6ec);box-shadow:0 12px 24px -10px rgba(224,109,143,.7),inset 0 -3px 0 rgba(0,0,0,.08),inset 0 2px 0 rgba(255,255,255,.35)}
+.thanks .mascot{width:190px;height:190px}
+@media(max-width:640px){.hero-m{max-width:230px;order:-1}.hero-m .bubble{font-size:13px}.buddy .mascot{width:50px;height:50px}.buddy .bubble{font-size:14px}}
+
+
+/* ---------- mobile-first refinements ---------- */
+button,.opt,a{touch-action:manipulation}
+.btn[hidden]{display:none}
+.cnt{font-size:13px;font-weight:600;color:var(--rose);background:var(--blush);border-radius:99px;padding:3px 11px;white-space:nowrap}
+.swipe-hint{display:none}
+@media(max-width:640px){
+ body{font-size:16px}
+ .welcome{align-items:start;padding-block:18px 150px}
+ .wcard{gap:6px}
+ .hero-m{max-width:170px}
+ .hero-m .bubble{z-index:2;top:-4%;inset-inline-start:auto;inset-inline-end:-30%;font-size:12px;padding:4px 10px}
+ .tag{margin-bottom:8px;font-size:13px}
+ .wcard h1{font-size:24px;line-height:1.35}
+ .wcard p{font-size:15px;line-height:1.7;margin-top:8px}
+ .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+ .facts li{font-size:13px;padding:9px 10px;justify-content:center;text-align:center;line-height:1.4;border-radius:14px}
+ .wact{position:fixed;inset:auto 0 0 0;z-index:6;flex-direction:column;gap:2px;padding:12px 18px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .wact .btn.main{width:100%;min-height:56px;font-size:18px}
+ .wact .btn.text{min-height:36px;padding:0 10px;font-size:14px}
+ .head .wrap{padding-block:10px 6px;gap:10px}
+ .head .btn.icon{width:40px;min-height:40px}
+ .head .btn.icon svg{width:18px;height:18px}
+ .saved{display:none}
+ .segs{padding-bottom:10px;gap:4px}
+ .stage{min-height:auto;align-items:start;padding-block:12px calc(110px + env(safe-area-inset-bottom))}
+ .buddy{margin-bottom:6px;gap:8px}
+ .buddy .mascot{width:46px;height:46px}
+ .buddy .bubble{font-size:13px;padding:4px 12px;border-radius:16px}
+ .qmeta{display:none}
+ .qbox h2{font-size:21px;line-height:1.5}
+ .hint{margin:4px 0 14px;font-size:14px}
+ .opts{gap:8px;grid-template-columns:minmax(0,1fr)}
+ .opt{min-height:54px;padding:10px 14px;font-size:16px;border-radius:18px;gap:10px}
+ .opt .ck{width:26px;height:26px}
+ textarea{min-height:140px;font-size:16px}
+ .other{font-size:16px}
+ .foot .wrap{gap:10px;padding-block:10px}
+ .foot .left{flex:1}.foot .left .btn{flex:1;min-height:54px}
+ .foot .btn.icon{width:54px;min-height:54px}
+ .swipe-hint{display:block;text-align:center;font-size:12px;color:var(--soft);margin-top:16px;opacity:.8}
+ .rev{padding-block:20px calc(110px + env(safe-area-inset-bottom))}
+ .rev h1{font-size:24px}
+ .summary{font-size:14px}
+ .rrow{gap:10px}.rrow .qq{font-size:13px}.rrow .aa{font-size:15px}
+ .edit{min-height:38px;padding:4px 12px;font-size:13px}
+ .ract{position:fixed;inset:auto 0 0 0;z-index:6;margin:0;flex-wrap:nowrap;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .ract .btn.ghost{flex:0 0 auto;padding-inline:18px}.ract .btn.main{flex:1}
+ .thanks{min-height:100dvh}
+}
+@media(max-width:640px) and (max-height:700px){.hero-m{max-width:130px}.wcard p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+
+
+/* break */
+.brk{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:40px}
+.brk-art{position:relative;width:260px;height:230px;margin-bottom:10px}
+.brk-art .ring{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:radial-gradient(circle,#e3f4ff 0%,#fde9ef 70%);animation:breathe 5s ease-in-out infinite}
+.brk-art .ring.r2{width:230px;height:230px;margin:-115px 0 0 -115px;background:none;border:2px dashed #bfe0f5;opacity:.7;animation-delay:-2.5s}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.brk-m{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-82px 0 0 -40px}
+.brk-m .mascot{width:100%;height:100%}
+.glass{position:absolute;width:74px;height:100px;left:26px;bottom:18px;transform:rotate(-8deg);filter:drop-shadow(0 8px 10px rgba(80,150,200,.25))}
+.wave{animation:wave 2.4s linear infinite}
+@keyframes wave{to{transform:translateX(-40px)}}
+.bub{animation:bub 2.6s ease-in infinite}.bub.b2{animation-delay:-.9s}.bub.b3{animation-delay:-1.7s}
+@keyframes bub{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-50px);opacity:0}}
+.drop{position:absolute;font-size:22px;animation:drip 3s ease-in-out infinite}
+.drop.d1{right:18px;top:20px}.drop.d2{left:8px;top:40px;font-size:16px;animation-delay:-1.4s}
+@keyframes drip{50%{transform:translateY(8px) rotate(-8deg)}}
+.brk-tag{display:inline-block;font-size:14px;font-weight:600;color:#3d8cc4;background:#e3f4ff;border-radius:99px;padding:4px 14px;margin-bottom:10px}
+.brk h2{font-size:clamp(26px,5vw,38px)}
+.brk p{color:var(--soft);font-size:18px;max-width:36ch;margin:10px auto 18px;line-height:1.8}
+.brk-prog{width:min(320px,80%);height:10px;border-radius:99px;background:var(--rose2);overflow:hidden;margin-bottom:26px}
+.brk-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7cc4f2,#e494aa);transition:width 1s ease .3s}
+@media(max-width:640px){
+ .brk{justify-content:center;padding-block:20px calc(100px + env(safe-area-inset-bottom))}
+ .brk-art{transform:scale(.88);margin-bottom:0}
+ .brk h2{font-size:25px}.brk p{font-size:17px}
+ .brk-act{position:fixed;inset:auto 0 0 0;z-index:6;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .brk-act .btn{width:100%;min-height:56px;font-size:18px}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="petal" d="M0 0C15-9 16-34 0-46C-16-34-15-9 0 0Z"/>
+  <path id="leaf" d="M0 0C10-14 30-18 44-12C34 2 14 8 0 0Z"/>
+  <g id="flower"><use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g>
+  <radialGradient id="moon" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fdecf0"/><stop offset="1" stop-color="#f5c4d0"/></radialGradient>
+  <linearGradient id="pet" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e07e99"/><stop offset="1" stop-color="#f8cdd8"/></linearGradient>
+  <linearGradient id="pet2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c58ab6"/><stop offset="1" stop-color="#efd6ea"/></linearGradient>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="nextI" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="backI" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ </defs>
+</svg>
+
+<div class="floaty" id="floaty" aria-hidden="true"></div>
+<!-- Welcome -->
+<section class="view on" id="v-welcome">
+ <div class="wrap welcome">
+  <div class="wcard">
+   <div>
+    <span class="tag"><svg width="14" height="14" viewBox="-50 -50 100 100"><use href="#flower" fill="currentColor"/></svg>استبيان سريع</span>
+    <h1>تجربتج واحتياجاتج بوقت الدورة الشهرية</h1>
+    <p>هذا الاستبيان السريع مسوينه حتى نفهم تجربتج بوقت الدورة، ونعرف شنو احتياجاتج، عاداتج بالمسواگ، والمنتجات أو الخدمات الذكية اللي تريحج وتسهل حياتج.</p>
+    <ul class="facts">
+     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>جواباتج سرية تماماً</li>
+     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg>بدون اسم أو معلومة شخصية</li>
+     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 إلى 4 دقايق بس</li>
+     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>مشاركتج اختيارية</li>
+    </ul>
+    <div class="wact">
+     <button class="btn main" type="button" id="start"><span id="startTxt">يلا نبدي</span><svg width="18" height="18"><use href="#nextI"/></svg></button>
+     <button class="btn text" type="button" id="restart" hidden>ابدي من جديد</button>
+    </div>
+   </div>
+   <div class="hero-m" aria-hidden="true"><div class="moonbg"></div><div class="m bob" id="heroM"></div><div class="bubble">هلا بيج يا حلوة</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- One question at a time -->
+<section class="view" id="v-q">
+ <header class="head">
+  <div class="wrap">
+   <button class="btn icon" type="button" id="home" aria-label="الصفحة الرئيسية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg></button>
+   <div class="secname" id="secName"></div>
+   <span class="cnt" id="cnt"></span><span class="saved" id="saved"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>انحفظ تلقائياً</span>
+  </div>
+  <div class="wrap segs" id="segs" aria-hidden="true"></div>
+ </header>
+ <main class="wrap stage"><div id="qslot" aria-live="polite"></div></main>
+ <nav class="foot">
+  <div class="wrap">
+   <button class="btn icon" type="button" id="prev" aria-label="السؤال السابق"><svg width="20" height="20"><use href="#backI"/></svg></button>
+   <span class="left-time" id="leftTime"></span>
+   <div class="left"><button class="btn main" type="button" id="next"><span id="nextTxt">التالي</span><svg width="18" height="18"><use href="#nextI"/></svg></button></div>
+  </div>
+ </nav>
+</section>
+
+<!-- Break -->
+<section class="view" id="v-break">
+ <div class="wrap brk">
+  <div class="brk-art" aria-hidden="true">
+   <div class="ring"></div><div class="ring r2"></div>
+   <div class="brk-m bob" id="breakM"></div>
+   <svg class="glass" viewBox="0 0 80 110">
+    <defs><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#7cc4f2"/></linearGradient>
+    <clipPath id="cupc"><path d="M12 22h56l-7 80a6 6 0 0 1-6 5H25a6 6 0 0 1-6-5z"/></clipPath></defs>
+    <path d="M50 26L62 2" stroke="#f2a1b8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M50 26L62 2" stroke="#fff" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+    <g clip-path="url(#cupc)"><rect x="0" y="44" width="80" height="70" fill="url(#wat)"/>
+     <path class="wave" d="M0 44q10 -5 20 0t20 0t20 0t20 0t20 0v8H0z" fill="#d9f1ff"/>
+     <circle class="bub" cx="30" cy="90" r="3" fill="#fff" opacity=".8"/><circle class="bub b2" cx="46" cy="96" r="2" fill="#fff" opacity=".8"/><circle class="bub b3" cx="38" cy="100" r="2.5" fill="#fff" opacity=".7"/></g>
+    <path d="M12 22h56l-7 80a6 6 0 0 1-6 5H25a6 6 0 0 1-6-5z" fill="none" stroke="#a9d8f5" stroke-width="3"/>
+    <path d="M20 30l5 62" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+   </svg>
+   <span class="drop d1">💧</span><span class="drop d2">💧</span>
+  </div>
+  <span class="brk-tag">استراحة سريعة</span>
+  <h2 tabindex="-1" id="breakH">هاج گلاص مي، خاف نشف ريجج! 🥤💧</h2>
+  <p>اخذي نفس عميق وريّحي بالج شوية 😂<br>خلصتي أغلب الأسئلة، و<b id="breakLeft">باقي كم سؤال بس</b> وتخلصين.</p>
+  <div class="brk-prog" id="breakProg"></div>
+  <div class="brk-act"><button class="btn main" type="button" id="breakGo">رجعت، يلا نكمل<svg width="18" height="18"><use href="#nextI"/></svg></button></div>
+ </div>
+</section>
+
+<!-- Review -->
+<section class="view" id="v-review">
+ <div class="wrap rev">
+  <h1>راجعي جواباتج</h1>
+  <p>تگدرين تعدلين أي جواب قبل لا ترسلين.</p>
+  <div class="summary" id="summary"></div>
+  <div id="revList"></div>
+  <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <div class="ract">
+   <button class="btn ghost" type="button" id="backToQ"><svg width="18" height="18"><use href="#backI"/></svg>رجوع</button>
+   <button class="btn main" type="button" id="submit">إرسال الجوابات<svg width="18" height="18"><use href="#nextI"/></svg></button>
+  </div>
+ </div>
+</section>
+
+<!-- Thanks -->
+<section class="view" id="v-thanks">
+ <div class="wrap thanks"><div>
+  <div id="thanksM" class="bob" style="display:inline-block"></div>
+  <h2 tabindex="-1" id="thanksH">شكراً هواي لوقتج ومشاركتج ويانة</h2>
+  <p>نتمنالج دوام الصحة والراحة!</p>
+ </div></div>
+</section>
+
+<script>
+{
+const ALT=["ملابس داخلية خاصة للدورة (ماصة للدم)","فوط قماشية قابلة للغسل","تامبون (سدادات قطنية) أو كوب الدورة الشهرية (Menstrual Cup)"];
+const SECS=[
+ {t:"معلومات عامة وطبيعة الدورة",q:[
+  {q:"شكد عمرج؟",o:["أقل من 18 سنة","18 – 24 سنة","25 – 34 سنة","35 – 44 سنة","45 سنة فما فوق"]},
+  {q:"بيا محافظة ساكنة؟",o:["بغداد","البصرة","النجف","كربلاء","غير محافظة"],x:"غير محافظة",xp:"شنو المحافظة؟"},
+  {q:"شنو طبيعة دوامج أو شغلج اليومي؟",o:["طالبة","موظفة","ربة بيت","شغل خاص (عمل حر / بيج / مشروع)","كاعدة بالبيت حالياً (ما أشتغل)"]},
+  {q:"شنو حالتج الاجتماعية؟",o:["مو متزوجة (عزباء)","متزوجة","غير شي","أفضل ما أجاوب"],x:"غير شي",xp:"وضحي إذا تحبين"},
+  {q:"شلون توصفين انتظام دورتج الشهرية؟",o:["منتظمة غالباً","تجدم أو تتأخر كم يوم","مخربطة (مو منتظمة)","ما أدري / ما متابعتها"]},
+  {q:"كم يوم تطول الدورة عندج بالعادة؟",o:["يوم إلى يومين","3 – 4 أيام","5 – 6 أيام","7 – 8 أيام","أكثر من 8 أيام","مو ثابتة، تختلف من شهر لشهر"]},
+  {q:"شلون توصفين كمية النزف (الدم) بوقت الدورة بالعادة؟",o:["خفيف","متوسط","غزير (قوي)","يختلف حسب الأيام (مثلاً أول أيام قوي وبعدين يخف)"]}]},
+ {t:"عادات المسواگ والصرفيات",q:[
+  {q:"منين تشترين غراض الدورة الشهرية بالعادة؟",m:1,o:["الصيدليات","الأسواق والمحلات القريبة (أبو الكوزمتك أو المحلات العامة)","السوبرماركت والمولات","توصيل من تطبيقات ومتاجر إلكترونية","بيجات التواصل الاجتماعي (انستغرام، فيسبوك...)"]},
+  {q:"منو يشتريلج هاي الغراض بالعادة؟",o:["أني أشتريها بنفسي","واحد من الأهل (أمي، أختي، إلخ)","زوجي","حسب الظروف"]},
+  {q:"شلون طريقتج بمسواگ غراض الدورة الشهرية؟",o:["أشتريها شهرياً قبل موعد الدورة وأحضرها","أشتريها أول ما تنزل عليّ الدورة أو من يخلص اللي عندي","أشتري كمية جبيرة (مسواگ جملة) تكفيني لـ 2–3 أشهر أو أكثر","ماكو وقت ثابت، أشتري متفرقات حسب الحاجة"]},
+  {q:"شكد تقريباً تصرفين على الغراض الأساسية (الفوط وغيرها) بالدورة الوحدة؟",o:["أقل من 5,000 دينار","5,000 – 10,000 دينار","10,000 – 15,000 دينار","15,000 – 25,000 دينار","أكثر من 25,000 دينار","ما حاسبتها / ما أدري"]},
+  {q:"شكد تصرفين إضافي بوقت الدورة على شغلات الراحة وتخفيف الألم؟",sub:"مسكنات، لزكات حرارية، أعشاب، حلويات...",o:["ما أصرف شي إضافي","أقل من 5,000 دينار","5,000 – 10,000 دينار","10,000 – 20,000 دينار","أكثر من 20,000 دينار"]},
+  {q:"شنو الماركات اللي متعودة تستخدميها غالباً؟",m:1,o:["أولويز (Always)","كوتكس (Kotex)","فام (Fam)","مولبيد (Molped)","برايفت (Private)","نانا (Nana)","غير ماركة (اذكريها)"],x:"غير ماركة (اذكريها)",xp:"اكتبي اسم الماركة"},
+  {q:"مجربة تغيرين الماركة اللي تستخدميها قبل؟",o:["أي، غيرتها هواي مرات لحد ما لكيت المناسب","أي، مرة أو مرتين","لا، ثابتة على نوع واحد"]}]},
+ {t:"استخدام المنتجات بالبيت وبالطلعة",q:[
+  {q:"شنو المنتجات اللي تستخدميها بوقت الدورة؟",m:1,o:["فوط صحية عادية","فوط صحية رفيعة (مضغوطة)","فوط طويلة أو ليلية","فوط يومية صغار (للإفرازات أو آخر الأيام)","غسول أو مناديل مرطبة خاصة للمنطقة الحساسة",...ALT]},
+  {q:"إذا مجربة البدائل (مثل الكوب، التامبون، أو الفوط القماشية)، شلون جانت تجربتج وياها؟",cond:()=>[].concat(A.q15||[]).some(v=>ALT.includes(v)),o:["مستمرة عليها ومرتاحة بيها بكل دورة","أستخدمها بس بأوقات معينة (طلعة طويلة، سفر، سباحة)","جربتها وتركتها بسبب صعوبة الاستخدام أو التنظيف","ما ارتحتلها أو خفت من التسرب"]},
+  {q:"تقريباً كم فوطة صحية تستهلكين بالدورة الوحدة كاملة؟",o:["أقل من 10 فوط","10 – 15 فوطة","16 – 20 فوطة","21 – 30 فوطة","أكثر من 30 فوطة","ما أدري"]},
+  {q:"كل شكد تبدلين الفوطة الصحية بالنهار؟",o:["كل ساعة إلى ساعتين","كل 3 – 4 ساعات","كل 5 – 6 ساعات","حسب قوة النزف"]},
+  {q:"من تطلعين للدوام أو الجامعة أو الشغل بوقت الدورة، شنو أكثر شي تحتاجيه؟",m:1,o:["ألبس فوط امتصاصها أقوى أو أطول حتى أطمئن","آخذ وياي فوط احتياط (2–3 فوط) بالجنطة","أحتاج جنطة صغيرة مرتبة (حافظة) ألم بيها الفوط والمسكنات والكلينس بدون ما تبين","آخذ ملابس داخلية احتياط للطوارئ","أحتاج حمام نظيف وقريب أگدر أوصله بسهولة","ما يتغير شي، نفس روتيني بالبيت"],n:"ما يتغير شي، نفس روتيني بالبيت"}]},
+ {t:"المشاكل، الراحة، ونمط الحياة",q:[
+  {q:"شنو المشاكل اللي تعانين منها وية الفوط الصحية الموجودة بالسوق؟",m:1,o:["تسرب الدم (خصوصاً بالليل أو بالحركة)","الفوطة ما تثبت بمكانها (تتحرك أو تتكرمش)","تسوي حساسية، حكة، وتسلخات","امتصاصها ضعيف وتترطب بسرعة","ثخينة وتضايق أو تبين من ورة الملابس","تطلع ريحة مو حلوة","صعوبة التخلص منها (خصوصاً برة البيت وبالدوام)","أسعارها غالية مقارنة بجودتها","الحمد لله ما عندي مشاكل وياها"],n:"الحمد لله ما عندي مشاكل وياها"},
+  {q:"شلون توصفين قوة الألم والأعراض اللي تمرين بيها (خصوصاً أول يومين)؟",o:["ما عندي ألم يذكر","خفيف وعادي، أمشي يومي طبيعي","متوسط وينحمل وية المسكنات أو الدفو","قوي ويخليني أقلل طلعاتي وشغلي ونشاطي","كلش قوي بحيث يگعدني بالفراش ويضطرني أغيب عن الدوام أو الدراسة"]},
+  {q:"شنو أكثر 3 أعراض تضوجج وتأثر على يومج بوقت الدورة؟",m:1,max:3,o:["مغص البطن وألم أسفل الظهر","التعب والنحول والخمول","النزف القوي والخوف من التسرب","تقلب المزاج، العصبية، أو الضوجة","النفخة ولعبان النفس أو خربطة المعدة","وجع الراس (الصداع) وصعوبة النوم","التسلخات والحساسية الجلدية"]},
+  {q:"شنو الشغلات اللي تستخدميها حتى ترتاحين وتخففين الألم بوقت الدورة؟",m:1,o:["حبوب أو إبر مسكنة للألم","چربة مي حار (قربة) أو لزكات حرارية للبطن والظهر","مشروبات دافية وأعشاب (دارسين، بابونج، نعناع، زنجبيل...)","سبح بمي دافي ونوم وراحة بالفراش","فيتامينات ومكملات (مثل الحديد والمغنيسيوم)","چياس صغار خاصة لرمي الفوط المستعملة","ما أستخدم شي، أتحمل لحد ما يروح الألم"],n:"ما أستخدم شي، أتحمل لحد ما يروح الألم"},
+  {q:"شنو الأكلات اللي تنفتح شهيتج عليها بوقت الدورة؟",m:1,o:["النستلة والكاكاو والحلويات","الشغلات المالحة والحامضة (جبس، كرزات، طرشي...)","الفاست فود والمقليات والمعجنات","الفواكه والأكل الصحي","الأكل الحار (السبايسي)","طبيعي، ما تتغير شهيتي"],n:"طبيعي، ما تتغير شهيتي"}]},
+ {t:"كلمة أخيرة",q:[
+  {q:"شنو أكثر شي تتمنين يتوفر بالعراق (منتج، ميزة بتطبيق، أو خدمة) حتى تصير تجربتج بوقت الدورة أسهل وأريح؟",txt:1,ph:"اكتبي أي فكرة ببالج…"}]}
+];
+const ORD=["الأول","الثاني","الثالث","الرابع","الخامس","السادس"];
+const Q=[];SECS.forEach((s,si)=>s.q.forEach(q=>Q.push({...q,s:si,id:'q'+(Q.length+1)})));
+const N=Q.length,KEY='period-survey-v5';
+const vis=q=>!q.cond||q.cond();
+const VQ=()=>Q.filter(vis);
+const pos=()=>VQ().indexOf(Q[idx]);
+function nextIdx(i){for(let k=i+1;k<N;k++)if(vis(Q[k]))return k;return -1}
+function prevIdx(i){for(let k=i-1;k>=0;k--)if(vis(Q[k]))return k;return -1}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let A={},O={},idx=0,fromReview=false,timer=null,savedT=null;
+
+
+/* ---------- cute helpers ---------- */
+function mascot(mood,id){
+ const INK='#4a2233';
+ const heartP=(x,y,sc,c)=>`<path transform="translate(${x} ${y}) scale(${sc})" fill="${c}" d="M0 10s-10-6-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 10-3C10 4 0 10 0 10z"/>`;
+ const lash=(x,dir)=>`<path d="M${x+dir*6} -9l${dir*5} -4M${x+dir*7.5} -5l${dir*5.5} -1.5" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
+ const openEye=(x,dx=0,dy=0)=>`<g><ellipse cx="${x}" cy="-1" rx="7.6" ry="9.4" fill="${INK}"/><ellipse cx="${x+dx}" cy="${2+dy}" rx="5" ry="5.4" fill="#93405f"/><circle cx="${x-2.4+dx}" cy="${-4.6+dy}" r="3.3" fill="#fff"/><circle cx="${x+2.8+dx}" cy="${3.2+dy}" r="1.5" fill="#fff"/></g>${lash(x,x<0?-1:1)}`;
+ const closed=(x)=>`<path d="M${x-7} 0q7 -9 14 0" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>${lash(x,x<0?-1:1).replace(/-9/g,'-4').replace(/-5l/g,'-1l')}`;
+ const heartEye=(x)=>`${heartP(x,-3,1.05,'#e2456f')}<circle cx="${x-3.5}" cy="-6" r="2.2" fill="#fff" opacity=".9"/>`;
+ const starEye=(x)=>`<ellipse cx="${x}" cy="-1" rx="8" ry="9.6" fill="${INK}"/><path transform="translate(${x} -1)" d="M0 -6.5L1.8 -1.8L6.5 0L1.8 1.8L0 6.5L-1.8 1.8L-6.5 0L-1.8 -1.8Z" fill="#ffe08a"/><circle cx="${x+3.5}" cy="4" r="1.4" fill="#fff"/>`;
+ let eyes,mouth,brows='',extra='',tilt=0;
+ switch(mood){
+  case 'happy':eyes=closed(-17)+closed(17);
+   mouth='<path d="M-10 7q10 18 20 0z" fill="#b8325a"/><path d="M-6 14.5q6 5 12 0q-6 -4 -12 0z" fill="#f78fab"/>';tilt=-4;break;
+  case 'love':eyes=heartEye(-17)+heartEye(17);
+   mouth='<path d="M-9 7q9 16 18 0z" fill="#b8325a"/><path d="M-5.5 13.5q5.5 4.5 11 0q-5.5 -3.5 -11 0z" fill="#f78fab"/>';
+   extra=heartP(46,-30,.9,'#e06d8f')+heartP(-46,-22,.6,'#c9a3e6')+heartP(40,-48,.5,'#f2a1b8');tilt=3;break;
+  case 'wink':eyes=openEye(-17)+closed(17);
+   mouth='<path d="M-8 9q8 9 16 0" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/><path d="M3 11.5q3 6 6 1" fill="#f78fab"/>';
+   extra='<path d="M44 -30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd36e"/>';tilt=-6;break;
+  case 'think':eyes=openEye(-17,1.5,-3)+openEye(17,1.5,-3);
+   brows=`<path d="M-24 -17q6 -4 12 -1M12 -19q6 -2 11 2" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+   mouth=`<ellipse cx="3" cy="12" rx="3.6" ry="4.2" fill="#b8325a"/>`;
+   extra='<circle cx="40" cy="-34" r="3" fill="#d6b6f0"/><circle cx="48" cy="-44" r="4.5" fill="#d6b6f0"/><circle cx="56" cy="-56" r="6.5" fill="#e9dcf7"/>';tilt=5;break;
+  case 'excited':eyes=starEye(-17)+starEye(17);
+   mouth='<path d="M-11 6q11 20 22 0z" fill="#b8325a"/><path d="M-5.5 13q5.5 5 11 0q-5.5 -3.5 -11 0z" fill="#f78fab"/>';
+   extra='<path d="M-50 -24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd36e"/><path d="M48 -36l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#c9a3e6"/>';break;
+  default:eyes=`<g class="blink">${openEye(-17)}${openEye(17)}</g>`;
+   mouth=`<path d="M-7 9q3.5 4.5 7 0q3.5 4.5 7 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ }
+ const cheek=x=>`<ellipse cx="${x}" cy="10" rx="8" ry="5" fill="#f27a9b" opacity=".45"/><path d="M${x-4} 11l2 -4M${x} 11l2 -4M${x+4} 11l2 -4" stroke="#f27a9b" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>`;
+ return `<svg class="mascot m-${mood}" viewBox="-62 -66 124 128" role="img" aria-label="شخصية لطيفة"><defs><radialGradient id="mb${id}" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe6ee"/><stop offset=".62" stop-color="#f7b5c8"/><stop offset="1" stop-color="#ec90ad"/></radialGradient></defs>
+ <ellipse cx="0" cy="55" rx="34" ry="5" fill="#e9a3b7" opacity=".35"/>
+ <g transform="rotate(${tilt})">
+ <path d="M-46 8C-46 -26 -24 -44 0 -44S46 -26 46 8C46 36 26 50 0 50S-46 36 -46 8Z" fill="url(#mb${id})"/>
+ <path d="M-31 -29q10 -11 23 -11" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75" fill="none"/>
+ <g transform="translate(24 -40) rotate(18)"><path d="M0 0C-6 -10 -16 -12 -18 -6C-19 0 -10 4 0 0Z" fill="#c9a3e6"/><path d="M0 0C6 -10 16 -12 18 -6C19 0 10 4 0 0Z" fill="#c9a3e6"/><circle r="4.5" fill="#b388d8"/></g>
+ ${brows}${eyes}${cheek(-28)}${cheek(28)}${mouth}
+ <path d="M-44 18q-10 4 -8 14" stroke="#ec90ad" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M44 18q10 4 8 14" stroke="#ec90ad" stroke-width="7" stroke-linecap="round" fill="none"/>
+ </g>${extra}</svg>`}
+function moodFor(dir){const q=Q[idx],p=pos(),T=VQ().length;
+ if(idx===0)return 'calm';
+ if((q.s!==lastSec&&dir>0)||p===Math.floor(T/2))return 'excited';
+ if(p>=T-3)return 'wink';
+ if(q.cond)return 'love';
+ if(q.txt)return 'think';
+ return 'calm'}
+const CHEERS=["عاشت إيدج","حلو كلش","شكراً لصراحتج","تمام، حبيت","يا سلام","ممتاز"];
+let lastSec=-1;
+function sayFor(dir){
+ const q=Q[idx],p=pos(),T=VQ().length;let m;
+ if(idx===0)m="يلا نبدي على راحتج";
+ else if(q.s!==lastSec&&dir>0)m="هسه القسم "+ORD[q.s];
+ else if(q.cond)m="سؤال خاص لأنج مجربة البدائل";
+ else if(q.id==="q19"&&dir>0)m="نورتي من جديد، يلا نكمل";
+ else if(p>=T-3)m="باقي شوية وتخلصين";
+ else if(q.max)m="اختاري لحد "+q.max+" بس";
+ else if(q.txt)m="خذي راحتج بالكتابة";
+ else m=q.m?"اختاري كل اللي ينطبق عليج":"سؤال سريع";
+ lastSec=q.s;return m}
+function cheer(){const b=$('say'),bm=document.querySelector('.buddy');if(!b||!bm)return;
+ const moods=['happy','happy','love','wink'];bm.querySelector('.mascot').outerHTML=mascot(moods[Math.floor(Math.random()*moods.length)],'bm');const nm=bm.querySelector('.mascot');nm.classList.add('squish');
+ b.textContent=CHEERS[Math.floor(Math.random()*CHEERS.length)];b.classList.remove('say');void b.offsetWidth;b.classList.add('say')}
+const HEART='<svg viewBox="0 0 24 24"><path fill="COL" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>';
+function burst(btn){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const cols=['#e06d8f','#f2a1b8','#c9a3e6','#f7b267'];
+ for(let k=0;k<5;k++){const h=document.createElement('span');h.className='hb';
+  h.innerHTML=HEART.replace('COL',cols[k%cols.length]);
+  h.style.left=(15+Math.random()*70)+'%';h.style.top='30%';
+  h.style.setProperty('--dx',(Math.random()*40-20)+'px');h.style.setProperty('--r',(Math.random()*50-25)+'deg');
+  h.style.animationDelay=(k*40)+'ms';btn.appendChild(h);setTimeout(()=>h.remove(),1000)}}
+(function floaty(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const shapes=['<svg width="W" height="W" viewBox="0 0 24 24"><path fill="#f2a1b8" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>',
+  '<svg width="W" height="W" viewBox="0 0 24 24"><path fill="#d6b6f0" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>',
+  '<svg width="W" height="W" viewBox="-50 -50 100 100"><use href="#flower" fill="#f7c4d2"/><circle r="10" fill="#f8d08a"/></svg>',
+  '<svg width="W" height="W" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#ffd3c0"/></svg>'];
+ const f=$('floaty');let html='';
+ for(let k=0;k<14;k++){const w=10+Math.round(Math.random()*16);
+  html+=`<span style="left:${Math.random()*100}%;animation-duration:${18+Math.random()*22}s;animation-delay:-${Math.random()*30}s">${shapes[k%4].replace(/W/g,w)}</span>`}
+ f.innerHTML=html})();
+$('heroM').innerHTML=mascot('calm','hero');
+$('thanksM').innerHTML=mascot('love','th');
+
+/* storage */
+function save(){try{localStorage.setItem(KEY,JSON.stringify({A,O,idx}))}catch(e){}
+ const s=$('saved');s.classList.add('on');clearTimeout(savedT);savedT=setTimeout(()=>s.classList.remove('on'),1400)}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){A=d.A||{};O=d.O||{};idx=Math.min(d.idx||0,N-1)}}catch(e){}}
+const has=q=>{const v=A[q.id];return Array.isArray(v)?v.length>0:!!(v&&String(v).trim())};
+const answeredCount=()=>Q.filter(q=>vis(q)&&has(q)).length;
+
+/* views */
+function view(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));window.scrollTo({top:0})}
+
+function minutesLeft(){const v=VQ(),sec=v.slice(Math.max(0,v.indexOf(Q[idx]))).reduce((a,q)=>a+(q.txt?30:7),0),m=Math.round(sec/60);
+ return m<1?'أقل من دقيقة وتخلصين':m===1?'باقي دقيقة':m===2?'باقي دقيقتين':'باقي تقريباً '+m+' دقايق'}
+
+function segs(){const cs=Q[idx].s;
+ $('segs').innerHTML=SECS.map((s,si)=>{const list=Q.filter(q=>q.s===si&&vis(q)),len=list.length;
+  const w=si<cs?100:si>cs?0:(list.indexOf(Q[idx])+1)/len*100;
+  return `<div class="seg${si===cs?' cur':''}" style="flex:${len}"><i style="width:${w}%"></i></div>`}).join('')}
+
+function render(dir){
+ const q=Q[idx],s=SECS[q.s];
+ $('secName').innerHTML=`<span class="pre">القسم ${ORD[q.s]}: </span><b>${esc(s.t)}</b>`;
+ segs();
+ const type=q.txt?'text':q.m?'many':'one';
+ let body='';
+ if(type==='text'){
+  const v=A[q.id]||'';
+  body=`<textarea id="ta" placeholder="${esc(q.ph||'اكتبي هنا…')}" maxlength="1000" aria-labelledby="qh">${esc(v)}</textarea><div class="chars" id="chars">${v.length} / 1000</div>`;
+ }else{
+  const sel=[].concat(A[q.id]||[]);
+  body=`<div class="opts" role="${type==='one'?'radiogroup':'group'}" aria-labelledby="qh">${q.o.map((o,i)=>`<button type="button" class="opt" role="${type==='one'?'radio':'checkbox'}" aria-checked="${sel.includes(o)}" data-v="${esc(o)}">${i<9?`<kbd>${i+1}</kbd>`:''}<span class="lb">${esc(o)}</span><span class="ck"><svg width="13" height="13"><use href="#tick"/></svg></span></button>`).join('')}</div>
+  ${q.x?`<input type="text" enterkeyhint="next" autocomplete="off" class="other${sel.includes(q.x)?' on':''}" id="oth" placeholder="${esc(q.xp||'وضحي هنا…')}" value="${esc(O[q.id]||'')}" aria-label="توضيح">`:''}
+  <div class="kb">${type==='one'?'اختاري بالضغط أو بالأرقام، وراح ننتقل تلقائياً':'اختاري اللي يناسبج وبعدين دوسي <kbd>Enter</kbd> حتى تكملين'}</div>`;
+ }
+ const hint=type==='text'?'اختياري · اكتبي براحتج، ماكو جواب غلط':q.max?'اختاري لحد '+q.max+' خيارات':type==='many'?'تگدرين تختارين أكثر من جواب':'اختاري جواب واحد';
+ $('qslot').innerHTML=`<div class="qbox${dir<0?' back':''}">
+  <div class="buddy">${mascot(has(q)?'happy':moodFor(dir),'bm')}<div class="bubble say" id="say">${esc(sayFor(dir))}</div></div>
+  <div class="qmeta"><span class="n">${idx+1}</span><span>من ${N}</span></div>
+  <h2 id="qh" tabindex="-1">${esc(q.q)}</h2>${q.sub?`<div class="sub">${esc(q.sub)}</div>`:''}
+  <div class="hint">${hint}</div>${body}<div class="swipe-hint">اسحبي يمين أو يسار حتى تتنقلين بين الأسئلة</div></div>`;
+ bind(q,type);updateNav();
+ if(isPhone())window.scrollTo({top:0,behavior:'instant'});
+ const ta=$('ta');
+ if(ta&&matchMedia('(min-width:641px)').matches)ta.focus();else $('qh').focus({preventScroll:true});
+}
+function updateNav(){
+ const q=Q[idx];$('prev').hidden=prevIdx(idx)===-1;$('cnt').textContent=(pos()+1)+' من '+VQ().length;
+ const last=nextIdx(idx)===-1;
+ $('nextTxt').textContent=fromReview?'رجوع للمراجعة':last?'راجعي جواباتج':has(q)?'التالي':'تخطّي';
+ $('next').className='btn '+(has(q)||last||fromReview?'main':'ghost');
+ $('leftTime').textContent=minutesLeft();
+}
+function bind(q,type){
+ const box=$('qslot');
+ if(type==='text'){const ta=$('ta');let cheered=false;ta.addEventListener('input',()=>{if(!cheered&&ta.value.trim().length>3){cheered=true;cheer()}A[q.id]=ta.value;$('chars').textContent=ta.value.length+' / 1000';updateNav();save()});return}
+ box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(q,type,b)));
+ const oth=$('oth');if(oth)oth.addEventListener('input',()=>{O[q.id]=oth.value;save()});
+}
+function pick(q,type,b){
+ const v=b.dataset.v;clearTimeout(timer);
+ if(type==='one'){A[q.id]=v}
+ else{let sel=[].concat(A[q.id]||[]);
+  const nn=[].concat(q.n||[]);
+  if(sel.includes(v))sel=sel.filter(x=>x!==v);
+  else if(nn.includes(v))sel=[v];
+  else{sel=sel.filter(x=>!nn.includes(x));
+   if(q.max&&sel.length>=q.max){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');buzz();
+    const say=$('say');if(say){say.textContent='بس '+q.max+' اختيارات يا حلوة، شيلي وحدة أول';say.classList.remove('say');void say.offsetWidth;say.classList.add('say')}return}
+   sel.push(v)}
+  A[q.id]=sel}
+ const sel=[].concat(A[q.id]);
+ $('qslot').querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-checked',sel.includes(o.dataset.v)));
+ b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ if(b.getAttribute('aria-checked')==='true'){burst(b);cheer();buzz()}
+ const oth=$('oth');
+ if(oth){const on=sel.includes(q.x);oth.classList.toggle('on',on);if(on&&v===q.x){oth.focus();save();updateNav();return}}
+ updateNav();save();
+ if(type==='one'&&!fromReview)timer=setTimeout(next,700);
+}
+function next(){clearTimeout(timer);
+ if(fromReview){fromReview=false;openReview();return}
+ const n=nextIdx(idx);if(n>-1){if(Q[n].id==='q19'){idx=n;save();showBreak();return}idx=n;save();render(1)}else openReview()}
+function showBreak(){view('v-break');$('breakM').innerHTML=mascot('happy','brk');
+ const p=$('breakProg');p.innerHTML='<i style="width:0"></i>';const done=pos()/VQ().length*100;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{p.firstChild.style.width=done+'%'}));
+ const left=VQ().length-pos();$('breakLeft').textContent=left<=2?'باقي سؤالين بس':left<=10?'باقي '+left+' أسئلة بس':'باقي '+left+' سؤال بس';
+ buzz();$('breakH').focus({preventScroll:true})}
+function prev(){clearTimeout(timer);const p=prevIdx(idx);if(p>-1){idx=p;fromReview=false;save();render(-1)}}
+
+/* review */
+function fmt(q){const v=A[q.id];if(!has(q))return null;
+ let t=Array.isArray(v)?v.join('، '):String(v);
+ if(q.x&&[].concat(v).includes(q.x)&&O[q.id])t+=' ('+O[q.id]+')';return t}
+function openReview(){
+ const c=answeredCount(),T=VQ().length;let k=0;
+ $('summary').innerHTML=`<svg width="22" height="22" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#flower" fill="url(#pet)"/></svg><span>جاوبتي على <b>${c}</b> من ${T} سؤال${c<T?'، وتگدرين ترسلين هسه أو تكملين الباقي':'، كلش حلو'}</span>`;
+ $('revList').innerHTML=SECS.map((s,si)=>`<div class="rsec stitch"><h3>${esc(s.t)}</h3>${Q.map((q,i)=>q.s!==si||!vis(q)?'':(()=>{const a=fmt(q);k++;
+  return `<div class="rrow"><div class="t"><div class="qq"><span class="qn">${k}</span>${esc(q.q)}</div><div class="aa${a?'':' empty'}">${a?esc(a):'ما جاوبتي'}</div></div><button class="edit" type="button" data-i="${i}">${a?'تعديل':'جاوبي'}</button></div>`})()).join('')}</div>`).join('');
+ view('v-review');
+}
+$('revList').addEventListener('click',e=>{const b=e.target.closest('.edit');if(!b)return;idx=+b.dataset.i;fromReview=true;view('v-q');render(1)});
+$('backToQ').addEventListener('click',()=>{idx=VQ().length?Q.indexOf(VQ().at(-1)):N-1;fromReview=false;view('v-q');render(-1)});
+/* ---------- sending to Google Sheets ---------- */
+// الصق هنا رابط Web App من Google Apps Script (ينتهي بـ /exec)
+const SHEET_URL='PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+const OUTBOX=KEY+'-outbox';
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function device(){const u=navigator.userAgent;return /iPhone|iPad/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mobile/.test(u)?'Mobile':'Computer'}
+function readBox(){try{return JSON.parse(localStorage.getItem(OUTBOX)||'[]')}catch(e){return[]}}
+function writeBox(b){try{localStorage.setItem(OUTBOX,JSON.stringify(b))}catch(e){}}
+async function post(p){
+ if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))throw new Error('no url');
+ await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)});
+}
+async function flush(){const box=readBox();if(!box.length)return;const keep=[];
+ for(const p of box){try{await post(p)}catch(e){keep.push(p)}}writeBox(keep)}
+function payload(){
+ let st=0;try{st=+localStorage.getItem(KEY+'-t0')||0}catch(e){}
+ return {id:uid(),submittedAt:new Date().toISOString(),durationMin:st?Math.round((Date.now()-st)/6000)/10:'',device:device(),hp:($('hp')||{}).value||'',
+  answers:Q.map(q=>{const v=vis(q)?A[q.id]:'';let a=Array.isArray(v)?v.join('، '):(v||'');
+   if(q.x&&[].concat(v||[]).includes(q.x)&&O[q.id])a=a.replace(q.x,q.x+' ('+O[q.id]+')');
+   return {id:q.id,q:q.q,a:a}})}}
+$('submit').addEventListener('click',async()=>{
+ const btn=$('submit');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='جاري الإرسال…';
+ const p=payload();
+ try{await post(p)}catch(e){const b=readBox();b.push(p);writeBox(b)}
+ try{localStorage.setItem(KEY+'-done','1');localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-t0')}catch(e){}
+ btn.disabled=false;btn.innerHTML=old;
+ A={};O={};idx=0;view('v-thanks');$('thanksH').focus()});
+window.addEventListener('online',flush);
+
+/* start */
+function syncWelcome(){const c=answeredCount();
+ if(c>0){$('startTxt').textContent='كملي من السؤال '+(pos()+1);$('restart').hidden=false}
+ else{$('startTxt').textContent='يلا نبدي';$('restart').hidden=true}}
+function markStart(){try{if(!localStorage.getItem(KEY+'-t0'))localStorage.setItem(KEY+'-t0',Date.now())}catch(e){}}
+$('start').addEventListener('click',()=>{markStart();view('v-q');render(1)});
+$('restart').addEventListener('click',()=>{A={};O={};idx=0;try{localStorage.removeItem(KEY);localStorage.setItem(KEY+'-t0',Date.now())}catch(e){}syncWelcome();view('v-q');render(1)});
+$('home').addEventListener('click',()=>{clearTimeout(timer);fromReview=false;syncWelcome();view('v-welcome')});
+$('next').addEventListener('click',next);
+$('breakGo').addEventListener('click',()=>{view('v-q');render(1)});
+$('prev').addEventListener('click',prev);
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+ if($('v-break').classList.contains('on')&&e.key==='Enter'){e.preventDefault();$('breakGo').click();return}
+ if(!$('v-q').classList.contains('on'))return;
+ const tag=document.activeElement.tagName,typing=tag==='TEXTAREA'||tag==='INPUT';
+ const q=Q[idx];
+ if(e.key==='Enter'&&!e.shiftKey&&(!typing||tag==='INPUT'||(e.ctrlKey||e.metaKey))){e.preventDefault();next();return}
+ if(typing)return;
+ if(/^[1-9]$/.test(e.key)&&q.o){const b=$('qslot').querySelectorAll('.opt')[+e.key-1];if(b){b.focus();b.click()}}
+ if(e.key==='ArrowRight'&&e.altKey)prev();
+});
+
+
+/* ---------- mobile behaviours ---------- */
+const isPhone=()=>matchMedia('(max-width:640px)').matches;
+function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+(function swipe(){let x0=null,y0=0,t0=0;const st=document.querySelector('.stage');
+ st.addEventListener('touchstart',e=>{if(e.target.closest('textarea,input')){x0=null;return}const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+ st.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>70&&Math.abs(dy)<45&&Date.now()-t0<600){if(dx>0)next();else prev()}},{passive:true})})();
+(function keyboardSafe(){const vv=window.visualViewport;if(!vv)return;const foot=document.querySelector('.foot');
+ const fix=()=>{const gap=window.innerHeight-vv.height-vv.offsetTop;foot.style.transform=gap>60?`translateY(${-gap}px)`:'';};
+ vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix)})();
+
+load();syncWelcome();flush();
+}
+</script>
+</body>
+</html>
