@@ -375,7 +375,7 @@ button,.opt,a{touch-action:manipulation}
   </div>
   <span class="brk-tag">استراحة سريعة</span>
   <h2 tabindex="-1" id="breakH">هاج گلاص مي، خاف نشف ريجج! 🥤💧</h2>
-  <p><span id="breakP"></span><br><b id="breakLeft">باقي كم سؤال بس</b> وتخلصين.</p>
+  <p><span id="breakP"></span></p>
   <div class="brk-prog" id="breakProg"></div>
   <div class="brk-act"><button class="btn main" type="button" id="breakGo">رجعت، يلا نكمل<svg width="18" height="18"><use href="#nextI"/></svg></button></div>
  </div>
@@ -639,7 +639,6 @@ function next(){clearTimeout(timer);
 function showBreak(b){view('v-break');$('breakH').textContent=b.t;$('breakP').textContent=b.p;document.querySelector('.brk-art').classList.toggle('flower',b.art==='flower');$('breakM').innerHTML=mascot('happy','brk');
  const p=$('breakProg');p.innerHTML='<i style="width:0"></i>';const done=pos()/VQ().length*100;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{p.firstChild.style.width=done+'%'}));
- const left=VQ().length-pos();$('breakLeft').textContent=left<=2?'باقي سؤالين بس':left<=10?'باقي '+left+' أسئلة بس':'باقي '+left+' سؤال بس';
  buzz();$('breakH').focus({preventScroll:true})}
 function prev(){clearTimeout(timer);const p=prevIdx(idx);if(p>-1){idx=p;fromReview=false;save();render(-1)}}
 
