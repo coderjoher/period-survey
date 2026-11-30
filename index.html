@@ -56,6 +56,8 @@ button{font:inherit;color:inherit}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px;padding:0;list-style:none}
 .facts li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 13px;font-size:15px;color:var(--soft)}
 .facts svg{color:var(--rose);flex:none}
+.privacy{display:inline-flex;align-items:center;gap:6px;margin:14px 0 24px;font-size:14px;color:var(--soft)}
+.privacy svg{color:var(--rose)}
 .wact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .art{display:none}
 .art svg{width:100%;height:100%;display:block;overflow:visible}
@@ -201,9 +203,9 @@ button,.opt,a{touch-action:manipulation}
 .swipe-hint{display:none}
 @media(max-width:640px){
  body{font-size:16px}
- .welcome{align-items:start;padding-block:18px 150px}
+ .welcome{align-items:center;padding-block:24px 120px}
  .wcard{gap:6px}
- .hero-m{max-width:170px}
+ .hero-m{max-width:210px}
  .hero-m .bubble{z-index:2;top:-10%;inset-inline-start:50%;inset-inline-end:auto;transform:translateX(50%) rotate(-3deg);font-size:12px;padding:4px 10px}
  .tag{margin-bottom:8px;font-size:13px}
  .wcard h1{font-size:24px;line-height:1.35}
@@ -319,13 +321,8 @@ button,.opt,a{touch-action:manipulation}
    <div>
     <span class="tag"><svg width="14" height="14" viewBox="-50 -50 100 100"><use href="#flower" fill="currentColor"/></svg>⚡ ٥ دقايق من وقتج ⚡</span>
     <h1>استبيان: تجربتج واحتياجاتج بوقت الدورة الشهرية</h1>
-    <p>هلاو حبيبتي 👋 هذا الاستبيان السريع مسوينه حتى نفهم تجربتج وقت الدورة لدراسة بحثية.</p>
-    <ul class="facts">
-     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>جواباتج سرية تماماً</li>
-     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg>بدون اسم أو معلومة شخصية</li>
-     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>٥ دقايق بس</li>
-     <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>مشاركتج اختيارية</li>
-    </ul>
+    <p>هلاو حبيبتي 👋 استبيان سريع لدراسة بحثية</p>
+    <div class="privacy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>سري تماماً وبدون اسم</div>
     <div class="wact">
      <button class="btn main" type="button" id="start"><span id="startTxt">يلا نبدي</span><svg width="18" height="18"><use href="#nextI"/></svg></button>
      <button class="btn text" type="button" id="restart" hidden>ابدي من جديد</button>
