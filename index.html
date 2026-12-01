@@ -583,7 +583,7 @@ function render(dir){
  $('qslot').innerHTML=`<div class="qbox${dir<0?' back':''}">
   <div class="buddy">${mascot(has(q)?'happy':moodFor(dir),'bm')}<div class="bubble say" id="say">${esc(sayFor(dir))}</div></div>
   <div class="qmeta"><span class="n">${idx+1}</span><span>من ${N}</span></div>
-  <h2 id="qh" tabindex="-1">${esc(q.q)}</h2>${q.sub?`<div class="sub">${esc(q.sub)}</div>`:''}${s.goal&&SECS[q.s].q[0]===SECS[q.s].q.find(x=>x.q===q.q)&&Q.find(z=>z.s===q.s)===q?`<div class="goal">💡 ${esc(s.goal)}</div>`:''}
+  <h2 id="qh" tabindex="-1">${esc(q.q)}</h2>${q.sub?`<div class="sub">${esc(q.sub)}</div>`:''}
   <div class="hint">${hint}</div>${body}<div class="swipe-hint">اسحبي يمين أو يسار حتى تتنقلين بين الأسئلة</div></div>`;
  bind(q,type);updateNav();
  if(isPhone())window.scrollTo({top:0,behavior:'instant'});
