@@ -657,34 +657,33 @@ function readBox(){try{return JSON.parse(localStorage.getItem(OUTBOX)||'[]')}cat
 function writeBox(b){try{localStorage.setItem(OUTBOX,JSON.stringify(b))}catch(e){}}
 async function post(p){
  if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))throw new Error('no url');
- const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),redirect:'follow'});
+ const r=await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),redirect:'follow',keepalive:true});
  const j=await r.json().catch(()=>({}));
  if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // يحاول 4 مرات مع انتظار متزايد، حتى لو وصلت ردود كثيرة بنفس اللحظة
 async function sendSafe(p){
- await wait(Math.random()*1200);
  for(let k=0;k<4;k++){
   try{await post(p);return true}catch(e){if(String(e.message)==='no url')return false;await wait(1500*(2**k)+Math.random()*1000)}
  }
  return false;
 }
-async function flush(){const box=readBox();if(!box.length)return;const keep=[];
- for(const p of box){if(!(await sendSafe(p)))keep.push(p)}writeBox(keep)}
+let flushing=false;
+async function flush(){if(flushing)return;flushing=true;
+ try{for(const p of readBox()){if(await sendSafe(p))writeBox(readBox().filter(x=>x.id!==p.id))}}finally{flushing=false}}
 function payload(){
  let st=0;try{st=+localStorage.getItem(KEY+'-t0')||0}catch(e){}
  return {id:uid(),submittedAt:new Date().toISOString(),durationMin:st?Math.round((Date.now()-st)/6000)/10:'',device:device(),hp:($('hp')||{}).value||'',
   answers:Q.map(q=>{const v=vis(q)?A[q.id]:'';let a=Array.isArray(v)?v.join('، '):(v||'');
    if(q.x&&[].concat(v||[]).includes(q.x)&&O[q.id])a=a.replace(q.x,q.x+' ('+O[q.id]+')');
    return {id:q.id,q:q.q,a:a}})}}
-$('submit').addEventListener('click',async()=>{
- const btn=$('submit');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='جاري الإرسال…';
- const p=payload();
- if(!(await sendSafe(p))){const b=readBox();b.push(p);writeBox(b)}
+// الإرسال يصير بالخلفية: شاشة الشكر تطلع فوراً، والرد ينحفظ بالجهاز لحد ما يوصل
+$('submit').addEventListener('click',()=>{
+ const p=payload();const b=readBox();b.push(p);writeBox(b);
  try{localStorage.setItem(KEY+'-done','1');localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-t0')}catch(e){}
- btn.disabled=false;btn.innerHTML=old;
- A={};O={};idx=0;view('v-thanks');$('thanksH').focus()});
+ A={};O={};idx=0;view('v-thanks');$('thanksH').focus();
+ flush()});
 window.addEventListener('online',flush);
 
 /* start */
