@@ -145,6 +145,10 @@ textarea:focus,input[type=text]:focus{border-color:var(--rose);outline:none;box-
 .thanks h2{font-size:clamp(26px,4.6vw,38px);margin:18px 0 10px}
 .thanks p{color:var(--soft);max-width:46ch;margin:0 auto 26px}
 .doneMsg{color:var(--soft);margin:18px 0 0;font-size:15px}
+.share{margin:26px auto 0;max-width:340px;display:grid;gap:10px;justify-items:center}
+.share .shareT{margin:0 0 4px!important;font-size:15px}
+.share .btn{width:100%}
+.share small{color:var(--ok);min-height:1.4em}
 .thanks svg.big{width:170px;height:170px;overflow:visible}
 
 @media(max-width:640px){
@@ -410,6 +414,11 @@ button,.opt,a{touch-action:manipulation}
   <div class="yay">🎉 ها اها خلصنه، اوكفلج بالافراح! 🎉</div>
   <h2 tabindex="-1" id="thanksH">شكراً هواي لوقتج ومشاركتج ويانة</h2>
   <p>نتمنالج دوام الصحة والراحة!</p>
+  <div class="share">
+   <p class="shareT">حبتي دزيه لباقي الحبايب احبكم 💕</p>
+   <button class="btn ghost" type="button" id="copyLink">نسخ الرابط</button>
+   <small id="copyMsg" aria-live="polite"></small>
+  </div>
  </div></div>
 </section>
 
@@ -692,6 +701,18 @@ $('submit').addEventListener('click',()=>{
  A={};O={};idx=0;view('v-thanks');$('thanksH').focus();
  flush()});
 window.addEventListener('online',flush);
+/* نسخ رابط الاستبيان */
+(function share(){
+ const url=location.href.split('#')[0].split('?')[0];
+ const cb=$('copyLink');
+ cb&&cb.addEventListener('click',async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(url);ok=true}catch(e){
+   const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+   try{ok=document.execCommand('copy')}catch(err){}t.remove()}
+  $('copyMsg').textContent=ok?'تم نسخ الرابط ✓':'انسخي الرابط يدوياً: '+url;
+ });
+})();
 /* start */
 function syncWelcome(){const c=answeredCount(),done=isDone();
  $('start').hidden=done;$('doneMsg').hidden=!done;
