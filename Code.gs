@@ -7,6 +7,7 @@
 
 const SHEET_NAME = 'الردود';
 const FIXED = ['وقت الإرسال', 'رقم الرد', 'المدة (دقيقة)', 'الجهاز'];
+const RID_COL = 'معرف المتصفح';   // يمنع نفس الشخص من الإرسال مرتين
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -28,6 +29,22 @@ function doPost(e) {
 
     // عمود لكل سؤال حسب نص السؤال، ويُضاف تلقائياً إذا كان جديداً
     let header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+
+    // منع الشخص نفسه من الإرسال مرة ثانية (حسب معرف المتصفح)
+    const rid = String(data.rid || '');
+    if (rid) {
+      if (header.indexOf(RID_COL) === -1) {
+        sh.getRange(1, header.length + 1).setValue(RID_COL);
+        header.push(RID_COL);
+      }
+      const ridCol = header.indexOf(RID_COL) + 1;
+      const lastRow = sh.getLastRow();
+      if (lastRow > 1) {
+        const dup = sh.getRange(2, ridCol, lastRow - 1, 1)
+          .createTextFinder(rid).matchEntireCell(true).findNext();
+        if (dup) return json({ ok: true, duplicate: true });
+      }
+    }
     data.answers.forEach(function (x) {
       if (header.indexOf(x.q) === -1) {
         sh.getRange(1, header.length + 1).setValue(x.q);
@@ -41,6 +58,7 @@ function doPost(e) {
     row[1] = String(data.id);
     row[2] = data.durationMin;
     row[3] = clean(data.device);
+    if (rid) row[header.indexOf(RID_COL)] = rid;
     data.answers.forEach(function (x) {
       row[header.indexOf(x.q)] = clean(x.a);
     });
